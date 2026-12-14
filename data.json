@@ -74,14 +74,14 @@
    "id": "nmxn097y5069",
    "div": "sci",
    "name": "المخزون STOCK",
-   "sub": "",
+   "sub": "تريد تجرد الستوك ب المذخر او الصيدلية ؟",
    "icon": "📁",
    "color": "#58c05e",
    "img": "",
    "items": [
     {
      "id": "nmxn0boc2iiz",
-     "title": "",
+     "title": "STOCK المخزون",
      "video": ""
     }
    ]
@@ -90,7 +90,7 @@
    "id": "nmxn0bpi0udg",
    "div": "sci",
    "name": "أجازة ( طلب اجازة )",
-   "sub": "",
+   "sub": "اذا حبيت تاخذ اجازة شوف هذا ..",
    "icon": "📁",
    "color": "#58c05e",
    "img": "",
@@ -98,6 +98,85 @@
     {
      "id": "nmxn0ct4hx8b",
      "title": "أجازة ( LEAVE )",
+     "video": ""
+    }
+   ]
+  },
+  {
+   "id": "nmxn0iiixfir",
+   "div": "com",
+   "name": "تسجيل الموقع",
+   "sub": "اول ما تبلش دوام وبعد ما تخلص دوامك",
+   "icon": "📁",
+   "color": "#58c05e",
+   "img": "",
+   "items": [
+    {
+     "id": "nmxn0jdehia8",
+     "title": "تسجيل الدخول (البصمة) CHECK IN",
+     "video": ""
+    },
+    {
+     "id": "nmxn0k6jmoaj",
+     "title": "تسجيل الخروج (بصمة الخروج) CHECK OUT",
+     "video": ""
+    }
+   ]
+  },
+  {
+   "id": "nmxn0pex439f",
+   "div": "com",
+   "name": "الاستحصال ( CASHED )",
+   "sub": "شلون استحصل من العميل ؟",
+   "icon": "📁",
+   "color": "#58c05e",
+   "img": "",
+   "items": [
+    {
+     "id": "nmxn0pteiiqm",
+     "title": "طريقة ال ( + ) الزائد",
+     "video": ""
+    },
+    {
+     "id": "nmxn0stdkovf",
+     "title": "طريقة ال ( الفواتير ) INVOISE",
+     "video": ""
+    }
+   ]
+  },
+  {
+   "id": "nmxn0u8ohh43",
+   "div": "com",
+   "name": "عمل الأوردر ( الطلب للعميل )",
+   "sub": "شلون اسوي طلب ؟ والمدير شلون يوافق على طلب",
+   "icon": "📁",
+   "color": "#58c05e",
+   "img": "",
+   "items": [
+    {
+     "id": "nmxn0ysu973k",
+     "title": "ORDER الطلب",
+     "video": ""
+    },
+    {
+     "id": "nmxn1197k7cq",
+     "title": "الموافقات FLOW",
+     "video": ""
+    }
+   ]
+  },
+  {
+   "id": "nmxn0z5ngy5d",
+   "div": "com",
+   "name": "STOCK المخزون",
+   "sub": "شلون اجرد مخزون المذخر",
+   "icon": "📁",
+   "color": "#58c05e",
+   "img": "",
+   "items": [
+    {
+     "id": "nmxn1160ds0b",
+     "title": "STOCK المخزون",
      "video": ""
     }
    ]
