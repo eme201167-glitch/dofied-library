@@ -37,6 +37,48 @@
      "video": ""
     }
    ]
+  },
+  {
+   "id": "nmxn05olp6eu",
+   "div": "sci",
+   "name": "عمل الأوردر ( الطلب للعميل )",
+   "sub": "شلون أسوي طلب ؟",
+   "icon": "📁",
+   "color": "#58c05e",
+   "img": "",
+   "items": [
+    {
+     "id": "nmxn071lb7td",
+     "title": "الأوردر ORDER",
+     "video": ""
+    }
+   ]
+  },
+  {
+   "id": "nmxn07l2pt80",
+   "div": "sci",
+   "name": "الزيارة المزدوجة DOUBLE VISIT",
+   "sub": "من انزل وي السوبر شلون اوثق نزولنا ؟",
+   "icon": "📁",
+   "color": "#58c05e",
+   "img": "",
+   "items": [
+    {
+     "id": "nmxn096lpcf0",
+     "title": "",
+     "video": ""
+    }
+   ]
+  },
+  {
+   "id": "nmxn097y5069",
+   "div": "sci",
+   "name": "المخزون STOCK",
+   "sub": "",
+   "icon": "📁",
+   "color": "#58c05e",
+   "img": "",
+   "items": []
   }
  ]
 }
