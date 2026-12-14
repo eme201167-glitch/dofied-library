@@ -57,7 +57,7 @@
   {
    "id": "nmxn07l2pt80",
    "div": "sci",
-   "name": "الزيارة المزدوجة DOUBLE VISIT",
+   "name": "الزيارة المزدوجة ( نزول مشترك )",
    "sub": "من انزل وي السوبر شلون اوثق نزولنا ؟",
    "icon": "📁",
    "color": "#58c05e",
@@ -65,7 +65,7 @@
    "items": [
     {
      "id": "nmxn096lpcf0",
-     "title": "",
+     "title": "زيارة مزدوجة DOUBLE VISIT",
      "video": ""
     }
    ]
@@ -89,12 +89,18 @@
   {
    "id": "nmxn0bpi0udg",
    "div": "sci",
-   "name": "",
+   "name": "أجازة ( طلب اجازة )",
    "sub": "",
    "icon": "📁",
    "color": "#58c05e",
    "img": "",
-   "items": []
+   "items": [
+    {
+     "id": "nmxn0ct4hx8b",
+     "title": "أجازة ( LEAVE )",
+     "video": ""
+    }
+   ]
   }
  ]
 }
