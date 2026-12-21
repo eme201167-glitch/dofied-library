@@ -76,6 +76,9 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:6px 0 30px}
 .sh select{font:inherit;font-size:.85rem;padding:6px 10px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--ink)}
 .sh select option{background:var(--bg);color:var(--ink)}
 .conn p{margin:6px 0;font-size:.85rem;color:var(--muted)}
+
+.fb{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-bottom:4px}
+.chipf{display:inline-flex;align-items:center;gap:6px;background:var(--soft);border-radius:999px;padding:2px 6px 2px 12px;font-size:.85rem}
 </style>
 </head>
 <body>
@@ -121,7 +124,7 @@ function api(path,opt){
 }
 function divOf(n){return /تجاري/.test(n)?"com":/(إدارة|ادارة)/.test(n)?"adm":"sci"}
 function fromLegacy(d){var T=d.titles||{},V=d.videos||{},ids=Object.keys(V);return ids.length?[{id:"old",div:"sci",name:"فيديوهات سابقة",sub:"",icon:"📁",color:"#58c05e",img:"",items:ids.map(function(k){return{id:k,title:T[k]||"",video:V[k]}})}]:[]}
-function norm(secs){secs.forEach(function(s,i){s.id=s.id||"s"+i;s.div=s.div||divOf(s.name||"");s.items=s.items||[];s.color=s.color||"#58c05e";s.img=s.img||"";s.icon=s.icon||"📁";s.name=s.name||"";s.sub=s.sub||"";s.items.forEach(function(it){it.id=it.id||uid();it.title=it.title||"";it.video=it.video||""})});return secs}
+function norm(secs){secs.forEach(function(s,i){s.id=s.id||"s"+i;s.div=s.div||divOf(s.name||"");s.items=s.items||[];s.color=s.color||"#58c05e";s.img=s.img||"";s.icon=s.icon||"📁";s.name=s.name||"";s.sub=s.sub||"";s.items.forEach(function(it){it.id=it.id||uid();it.title=it.title||"";it.video=it.video||"";it.files=it.files||[]})});return secs}
 data.sections=fromLegacy({});
 
 function stat(){var n=0,t=0;data.sections.forEach(function(s){s.items.forEach(function(it){t++;if(it.video&&ok(it.video))n++})});statEl.textContent="جاهز "+n+" من "+t+" فيديو"}
@@ -134,6 +137,25 @@ function paint(e,s){
   if(/^#[0-9a-f]{6}$/i.test(s.color))e.style.setProperty("--ic",s.color+"33");
   if(s.img){var im=document.createElement("img");im.src=s.img;im.alt="";e.appendChild(im)}else e.textContent=s.icon||"📁";
 }
+function filesBox(it){
+  var box=el("div","fb");it.files=it.files||[];
+  it.files.forEach(function(F,k){
+    var c=el("span","chipf",(/\.pdf$/i.test(F.url)?"📄 ":"🖼️ ")+(F.name||"ملف"));
+    c.appendChild(arm("✕",function(){it.files.splice(k,1);render()}));box.appendChild(c);
+  });
+  var fi=document.createElement("input");fi.type="file";fi.accept=".pdf,image/*";fi.hidden=true;
+  fi.onchange=function(){if(fi.files[0])fileUp(it,fi.files[0])};
+  box.append(btn("+ مرفق (PDF أو صورة)",function(){fi.click()}),fi);return box;
+}
+function fileUp(it,f){
+  if(!connected){say("اتصل بالموقع أولاً.",true);return}
+  var m=f.name.match(/\.(pdf|png|jpe?g|webp|gif)$/i);
+  if(!m){say("المسموح PDF أو صور فقط.",true);return}
+  if(f.size>25*1048576){say("الملف أكبر من 25 ميغا.",true);return}
+  var path="files/"+it.id.replace(/[^\w-]/g,"-")+"-"+Date.now().toString(36)+m[0].toLowerCase();
+  say("جاري رفع المرفق…");
+  putFile(path,f).then(function(){it.files.push({name:f.name.replace(/\.[^.]+$/,"").slice(0,60),url:path});render();say("تم رفع المرفق. اضغط «حفظ ونشر».")}).catch(function(e){say(explain(e),true)});
+}
 function row(s,it,si,ii){
   var r=el("div","row"),f=el("div","f"),side=el("div","f");
   var t=inp("عنوان الفيديو (الكابشن)",it.title,function(v){it.title=v});t.maxLength=90;
@@ -144,7 +166,7 @@ function row(s,it,si,ii){
   fi.onchange=function(){if(fi.files[0])vidUp(it,fi.files[0],u,chk)};
   f.append(t,u);
   side.append(dot,pk,fi,btn("▲",function(){mv(s.items,ii,-1)}),btn("▼",function(){mv(s.items,ii,1)}),arm("حذف",function(){s.items.splice(ii,1);render()}));
-  r.append(el("span","num",(si+1)+"."+(ii+1)),f,side);chk();return r;
+  r.append(el("span","num",(si+1)+"."+(ii+1)),f,side,filesBox(it));chk();return r;
 }
 function tabs(){var t=$("tabs");t.textContent="";DIVS.forEach(function(d){var n=data.sections.filter(function(s){return s.div===d.id}).length,b=el("button","b tab"+(d.id===curDiv?" on":""),d.i+" "+d.n+" ("+n+")");b.type="button";b.onclick=function(){curDiv=d.id;render()};t.appendChild(b)})}
 function mvSec(s,d){var a=data.sections,i=a.indexOf(s),j=i+d;while(j>=0&&j<a.length&&a[j].div!==s.div)j+=d;if(j<0||j>=a.length)return;var t=a[i];a[i]=a[j];a[j]=t;render()}
