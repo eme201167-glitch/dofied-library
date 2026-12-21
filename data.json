@@ -1,185 +1,81 @@
 {
- "version": 3,
- "sections": [
+ "version": 1,
+ "brand": {
+  "name": "مطارة",
+  "tagline": "تستاهل كل شي حلو يا حلو",
+  "sub": "صنع بأيادي عراقية، بنكهة بغدادية. تتبغدد علينا واحنا من بغداد.",
+  "whatsapp": "",
+  "orderUrl": "",
+  "sheetUrl": ""
+ },
+ "categories": [
   {
-   "id": "old",
-   "div": "sci",
-   "name": "تسجيل الموقع",
-   "sub": "اول ما تبلش دوام وبعد ما تخلص دوامك",
-   "icon": "📁",
-   "color": "#84d788",
-   "img": "",
-   "items": [
-    {
-     "id": "1.1",
-     "title": "تسجيل الدخول (البصمة) CHECK IN",
-     "video": ""
-    },
-    {
-     "id": "nmxmz5saz6a5",
-     "title": "تسجيل الخروج (بصمة الخروج) CHECK OUT",
-     "video": ""
-    }
-   ]
+   "id": "c1",
+   "name": "مطارات"
   },
   {
-   "id": "nmxmz72uy61a",
-   "div": "sci",
-   "name": "عمل التقرير ( الزيارة للعميل)",
-   "sub": "من اروح ازور عميل شنو اسوي؟",
-   "icon": "📁",
-   "color": "#58c05e",
-   "img": "",
-   "items": [
-    {
-     "id": "nmxmz76pzc02",
-     "title": "التقرير REPORT",
-     "video": ""
-    }
-   ]
+   "id": "c2",
+   "name": "أكواب حافظة"
   },
   {
-   "id": "nmxn05olp6eu",
-   "div": "sci",
-   "name": "عمل الأوردر ( الطلب للعميل )",
-   "sub": "شلون أسوي طلب ؟",
-   "icon": "📁",
-   "color": "#58c05e",
+   "id": "c3",
+   "name": "إكسسوارات"
+  }
+ ],
+ "products": [
+  {
+   "id": "p1",
+   "name": "مطارة",
+   "caption": "تستاهل كل شي حلو يا حلو",
+   "price": 0,
+   "cat": "c1",
    "img": "",
-   "items": [
-    {
-     "id": "nmxn071lb7td",
-     "title": "الأوردر ORDER",
-     "video": ""
-    }
-   ]
+   "badge": "جديد"
   },
   {
-   "id": "nmxn07l2pt80",
-   "div": "sci",
-   "name": "الزيارة المزدوجة ( نزول مشترك )",
-   "sub": "من انزل وي السوبر شلون اوثق نزولنا ؟",
-   "icon": "📁",
-   "color": "#58c05e",
+   "id": "p2",
+   "name": "مطارة",
+   "caption": "رفيقتك بالدوام وبالسفرة",
+   "price": 0,
+   "cat": "c2",
    "img": "",
-   "items": [
-    {
-     "id": "nmxn096lpcf0",
-     "title": "زيارة مزدوجة DOUBLE VISIT",
-     "video": ""
-    }
-   ]
+   "badge": ""
   },
   {
-   "id": "nmxn097y5069",
-   "div": "sci",
-   "name": "المخزون STOCK",
-   "sub": "تريد تجرد الستوك ب المذخر او الصيدلية ؟",
-   "icon": "📁",
-   "color": "#58c05e",
+   "id": "p3",
+   "name": "مطارة",
+   "caption": "شكلها يبيّض الوجه",
+   "price": 0,
+   "cat": "c3",
    "img": "",
-   "items": [
-    {
-     "id": "nmxn0boc2iiz",
-     "title": "STOCK المخزون",
-     "video": ""
-    }
-   ]
+   "badge": ""
   },
   {
-   "id": "nmxn0bpi0udg",
-   "div": "sci",
-   "name": "أجازة ( طلب اجازة )",
-   "sub": "اذا حبيت تاخذ اجازة شوف هذا ..",
-   "icon": "📁",
-   "color": "#58c05e",
+   "id": "p4",
+   "name": "مطارة",
+   "caption": "صنع بأيادي عراقية",
+   "price": 0,
+   "cat": "c1",
    "img": "",
-   "items": [
-    {
-     "id": "nmxn0ct4hx8b",
-     "title": "أجازة ( LEAVE )",
-     "video": ""
-    }
-   ]
+   "badge": ""
   },
   {
-   "id": "nmxn0iiixfir",
-   "div": "com",
-   "name": "تسجيل الموقع",
-   "sub": "اول ما تبلش دوام وبعد ما تخلص دوامك",
-   "icon": "📁",
-   "color": "#58c05e",
+   "id": "p5",
+   "name": "مطارة",
+   "caption": "هدية تفرّح الكل",
+   "price": 0,
+   "cat": "c2",
    "img": "",
-   "items": [
-    {
-     "id": "nmxn0jdehia8",
-     "title": "تسجيل الدخول (البصمة) CHECK IN",
-     "video": ""
-    },
-    {
-     "id": "nmxn0k6jmoaj",
-     "title": "تسجيل الخروج (بصمة الخروج) CHECK OUT",
-     "video": ""
-    }
-   ]
+   "badge": ""
   },
   {
-   "id": "nmxn0pex439f",
-   "div": "com",
-   "name": "الاستحصال ( CASHED )",
-   "sub": "شلون استحصل من العميل ؟",
-   "icon": "📁",
-   "color": "#58c05e",
+   "id": "p6",
+   "name": "مطارة",
+   "caption": "تتبغدد علينا واحنا من بغداد",
+   "price": 0,
+   "cat": "c3",
    "img": "",
-   "items": [
-    {
-     "id": "nmxn0pteiiqm",
-     "title": "طريقة ال ( + ) الزائد",
-     "video": ""
-    },
-    {
-     "id": "nmxn0stdkovf",
-     "title": "طريقة ال ( الفواتير ) INVOISE",
-     "video": ""
-    }
-   ]
-  },
-  {
-   "id": "nmxn0u8ohh43",
-   "div": "com",
-   "name": "عمل الأوردر ( الطلب للعميل )",
-   "sub": "شلون اسوي طلب ؟ والمدير شلون يوافق على طلب",
-   "icon": "📁",
-   "color": "#58c05e",
-   "img": "",
-   "items": [
-    {
-     "id": "nmxn0ysu973k",
-     "title": "ORDER الطلب",
-     "video": ""
-    },
-    {
-     "id": "nmxn1197k7cq",
-     "title": "الموافقات FLOW",
-     "video": ""
-    }
-   ]
-  },
-  {
-   "id": "nmxn0z5ngy5d",
-   "div": "com",
-   "name": "STOCK المخزون",
-   "sub": "شلون اجرد مخزون المذخر",
-   "icon": "📁",
-   "color": "#58c05e",
-   "img": "",
-   "items": [
-    {
-     "id": "nmxn1160ds0b",
-     "title": "STOCK المخزون",
-     "video": ""
-    }
-   ]
+   "badge": ""
   }
  ]
 }
