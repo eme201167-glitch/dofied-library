@@ -88,18 +88,21 @@ function inp(ph,v,fn,cls){var i=el("input",cls);i.type="text";i.value=v==null?""
 function btn(t,fn,c){var b=el("button","b "+(c||""),t);b.type="button";b.onclick=fn;return b}
 function arm(t,fn){var b=el("button","b del mini",t),on=0;b.type="button";b.onclick=function(){if(!on){on=1;b.textContent="تأكيد؟";setTimeout(function(){on=0;b.textContent=t},3000);return}fn()};return b}
 function mv(a,i,d){var j=i+d;if(j<0||j>=a.length)return;var t=a[i];a[i]=a[j];a[j]=t;render()}
+function isel(k){var s=document.createElement("select");s.setAttribute("aria-label","أيقونة التصنيف");s.style.width="auto";
+  [["star","نجمة"],["bottle","مطارة"],["cup","كوب"],["palm","نخلة"],["arch","قوس"]].forEach(function(x){var o=document.createElement("option");o.value=x[0];o.textContent=x[1];s.appendChild(o)});
+  s.value=k.icon||"star";s.onchange=function(){k.icon=s.value};return s}
 function field(lab,node){var l=el("label","fl",lab);l.appendChild(node);return l}
 function render(){
   box.textContent="";
   var b=D.brand,s=el("section");s.appendChild(el("h2",null,"إعدادات الموقع"));
   var g=el("div","g");
-  [["اسم الموقع","name"],["العنوان الرئيسي (الكابشن الكبير)","tagline"],["وصف تحت العنوان","sub"],["رقم واتساب لاستقبال الطلبات (اختياري) مثل 9647701234567","whatsapp"],["رابط استقبال الطلبات (Apps Script)","orderUrl"],["رابط ملف ORDER (Google Sheet)","sheetUrl"]].forEach(function(x){
+  [["اسم الموقع","name"],["العنوان الرئيسي (الكابشن الكبير)","tagline"],["وصف تحت العنوان","sub"],["رقم واتساب اللي توصله الطلبات مثل 9647736408967","whatsapp"],["رابط استقبال الطلبات (Apps Script)","orderUrl"],["رابط ملف ORDER (Google Sheet)","sheetUrl"]].forEach(function(x){
     var i=inp(x[0],b[x[1]],function(v){b[x[1]]=v});if(/Url|whatsapp/.test(x[1]))i.dir="ltr";g.appendChild(field(x[0],i))});
   s.appendChild(g);
   if(/^https:\/\//.test(b.sheetUrl||"")){var a=el("a","b main","فتح ORDER (الطلبات)");a.href=b.sheetUrl;a.target="_blank";a.rel="noopener";a.style.cssText="display:inline-block;margin-top:12px;text-decoration:none";s.appendChild(a)}
   box.appendChild(s);
   var c=el("section");c.appendChild(el("h2",null,"التصنيفات"));var cs=el("div","cats");
-  D.categories.forEach(function(k,i){var ch=el("span","cat");ch.appendChild(inp("اسم التصنيف",k.name,function(v){k.name=v},"")).style.width="130px";ch.append(btn("▲",function(){mv(D.categories,i,-1)},"mini"),arm("✕",function(){D.categories.splice(i,1);D.products.forEach(function(p){if(p.cat===k.id)p.cat=""});render()}));cs.appendChild(ch)});
+  D.categories.forEach(function(k,i){var ch=el("span","cat");ch.appendChild(inp("اسم التصنيف",k.name,function(v){k.name=v},"")).style.width="130px";ch.append(isel(k),btn("▲",function(){mv(D.categories,i,-1)},"mini"),arm("✕",function(){D.categories.splice(i,1);D.products.forEach(function(p){if(p.cat===k.id)p.cat=""});render()}));cs.appendChild(ch)});
   cs.appendChild(btn("+ تصنيف",function(){D.categories.push({id:uid(),name:"تصنيف جديد"});render()},"mini"));c.appendChild(cs);box.appendChild(c);
   var ps=el("section");ps.appendChild(el("h2",null,"المنتجات ("+D.products.length+")"));
   D.products.forEach(function(p,i){
