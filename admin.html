@@ -31,18 +31,22 @@ input:focus,select:focus{outline:3px solid rgba(25,227,161,.5);border-color:tran
 .fs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.fs .w{grid-column:1/-1}
 .ctl{display:flex;flex-direction:column;gap:6px}.mini{padding:2px 12px;font-size:.8rem}
 @media(max-width:620px){.prow{grid-template-columns:80px 1fr}.th{width:80px;height:80px}.ctl{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}}
+.oc{border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin-bottom:10px;background:var(--card)}.oc.new{border-color:var(--em);box-shadow:0 0 0 1px rgba(25,227,161,.3)}
+.oh{display:flex;justify-content:space-between;gap:8px;font-weight:800;flex-wrap:wrap}.om{color:var(--muted);font-size:.85rem}.oc a{color:var(--gold)}.oc select{width:auto;margin-top:8px}.hint{color:var(--muted);font-size:.9rem}.err{color:var(--bad)}
 </style>
 </head>
 <body>
 <div class="wrap">
 <div class="hero"><svg viewBox="0 0 120 120" role="img" aria-label="مطارة"><defs><linearGradient id="mgi" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#19e3a1"/><stop offset="1" stop-color="#f5c84b"/></linearGradient></defs><rect x="4" y="4" width="112" height="112" rx="34" fill="#070b0a"/><rect x="4" y="4" width="112" height="112" rx="34" fill="none" stroke="url(#mgi)" stroke-width="2.5"/><path d="M50 18h20v12H50z" fill="url(#mgi)"/><path d="M46 34h28c4 0 7 3 7 7v52c0 5-4 9-9 9H48c-5 0-9-4-9-9V41c0-4 3-7 7-7z" fill="url(#mgi)"/><path d="M60 54c-7 9-10 13-10 18a10 10 0 0020 0c0-5-3-9-10-18z" fill="#070b0a"/><path d="M48 44h6v6h-6z" fill="#070b0a" opacity=".0"/></svg><div><h1>لوحة تحكم مطارة</h1><p>تعدّل المنتجات والصور والكابشنات وتنشرها بزر واحد.</p></div></div>
+<div class="tools" id="tabs"><button class="b main" id="tp" type="button">🍶 المنتجات</button><button class="b" id="to" type="button">🧾 الطلبات <span id="nb"></span></button></div>
 <details class="conn" id="conn" open><summary>الاتصال بالموقع (مرة وحدة)</summary>
  <div class="g"><div><label class="fl" for="o">اسم حساب GitHub</label><input id="o" dir="ltr"></div><div><label class="fl" for="r">اسم المستودع</label><input id="r" dir="ltr"></div><div><label class="fl" for="b">الفرع</label><input id="b" dir="ltr" value="main"></div><div><label class="fl" for="t">التوكن</label><input id="t" type="password" dir="ltr" autocomplete="off"></div></div>
  <p style="color:var(--muted);font-size:.85rem">التوكن يُحفظ على هذا الجهاز فقط. لا ترسله لأحد.</p>
  <div class="tools" style="position:static;background:none"><button class="b main" id="go" type="button">اتصال وتحميل</button><button class="b del" id="fg" type="button">مسح بيانات الاتصال</button></div></details>
-<div class="tools"><button class="b main" id="sv" type="button">حفظ ونشر</button><button class="b" id="rl" type="button">تحميل من جديد</button></div>
+<div class="tools" id="tl"><button class="b main" id="sv" type="button">حفظ ونشر</button><button class="b" id="rl" type="button">تحميل من جديد</button></div>
 <p id="msg" role="status"></p>
 <div id="box"></div>
+<div id="ordersView" hidden></div>
 </div>
 <script>
 var LS="matara_gh_v1",cfg={o:"",r:"",b:"main",t:""},sha=null,connected=false;
@@ -151,6 +155,52 @@ function saveAll(){
   say("جاري الحفظ…");
   api("/contents/"+P("data.json"),{method:"PUT",body:JSON.stringify(body)}).then(function(j){sha=j.content.sha;say("تم الحفظ. يظهر للزبائن خلال دقيقة تقريباً.")}).catch(function(e){say(explain(e),true)});
 }
+
+var pubBrand={},seen=null,KEYLS="matara_key",oKey="",ST=["جديد","قيد التوصيل","تم التسليم","ملغي"];
+try{oKey=localStorage.getItem(KEYLS)||""}catch(e){}
+fetch("data.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){pubBrand=d.brand||{};loadOrders(true)}).catch(function(){});
+function ourl(){return(D.brand&&D.brand.orderUrl)||pubBrand.orderUrl||""}
+function beep(){try{var c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=880;g.gain.value=.15;o.start();setTimeout(function(){o.stop();c.close()},350)}catch(e){}}
+function tab(w){var o=w==="o";$("box").hidden=o;$("conn").hidden=o;$("tl").hidden=o;$("msg").hidden=o;$("ordersView").hidden=!o;$("tp").className="b"+(o?"":" main");$("to").className="b"+(o?" main":"");if(o)loadOrders()}
+function oerr(t){drawOrders(null);$("ordersView").appendChild(el("p","err",t))}
+function loadOrders(silent){
+  var u=ourl(),v=$("ordersView");
+  if(!/^https:\/\//.test(u)){if(!silent){v.textContent="";v.appendChild(el("p","hint","استقبال الطلبات غير مفعّل بعد. فعّل ملف ORDER (Google Sheet) حسب التعليمات، وبعدها الصق رابطه بخانة «رابط استقبال الطلبات» بإعدادات الموقع (تبويب المنتجات) واضغط حفظ ونشر."))}return}
+  if(!oKey){if(!silent)drawOrders(null);return}
+  fetch(u+"?action=list&key="+encodeURIComponent(oKey),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
+    if(!j.ok){if(!silent)oerr(j.error==="key"?"المفتاح غلط.":"تعذر جلب الطلبات.");return}
+    var n=j.orders.filter(function(o){return o.status==="جديد"}).length;
+    if(seen!==null&&j.orders.length>seen)beep();seen=j.orders.length;
+    $("nb").textContent=n?"("+n+")":"";document.title=(n?"("+n+") ":"")+"لوحة تحكم مطارة";
+    drawOrders(j.orders);
+  }).catch(function(){if(!silent)oerr("تعذر الاتصال برابط الطلبات. تأكد أنه منشور كـ Web app لـ Anyone.")});
+}
+function setSt(o,s){fetch(ourl(),{method:"POST",mode:"no-cors",body:JSON.stringify({action:"status",key:oKey,orderId:o.orderId,status:s})}).then(function(){setTimeout(function(){loadOrders(true)},1500)})}
+function drawOrders(list){
+  var v=$("ordersView");v.textContent="";
+  var bar=el("div","tools");bar.style.position="static";
+  var ki=document.createElement("input");ki.type="password";ki.placeholder="المفتاح السري للطلبات";ki.value=oKey;ki.dir="ltr";ki.style.maxWidth="260px";ki.setAttribute("aria-label","المفتاح السري");
+  bar.append(ki,btn("حفظ المفتاح",function(){oKey=ki.value.trim();try{localStorage.setItem(KEYLS,oKey)}catch(e){}seen=null;loadOrders()},"main"),btn("تحديث",function(){loadOrders()}));
+  v.appendChild(bar);
+  if(!list){v.appendChild(el("p","hint","اكتب المفتاح السري (مكتوب داخل ملف ORDER-apps-script.gs) واضغط حفظ المفتاح."));return}
+  v.appendChild(el("p","hint",list.length+" طلب · يتحدّث تلقائياً كل 20 ثانية"));
+  list.forEach(function(o){
+    var c=el("div","oc"+(o.status==="جديد"?" new":"")),h=el("div","oh");
+    h.append(el("span",null,(o.product||"مطارة")+" × "+o.qty),el("span","om",(function(){try{return new Date(o.time).toLocaleString("ar-IQ")}catch(e){return o.time}})()));
+    c.appendChild(h);
+    c.appendChild(el("div","om","رقم الطلب: "+o.orderId+(o.total>0?" · المجموع: "+Number(o.total).toLocaleString("en-US")+" د.ع":"")));
+    var p=el("div",null,"📞 "),ph=String(o.phone||""),t=el("a",null,ph);t.href="tel:"+ph;t.dir="ltr";p.appendChild(t);
+    var w=el("a",null," · واتساب");w.href="https://wa.me/964"+ph.replace(/^0/,"");w.target="_blank";w.rel="noopener";p.appendChild(w);c.appendChild(p);
+    c.appendChild(el("div",null,"📍 "+o.gov+"، "+o.area));
+    var sel=document.createElement("select");sel.setAttribute("aria-label","حالة الطلب");
+    ST.forEach(function(x){var op=document.createElement("option");op.textContent=x;sel.appendChild(op)});sel.value=ST.indexOf(o.status)>-1?o.status:"جديد";
+    sel.onchange=function(){setSt(o,sel.value)};c.appendChild(sel);
+    c.appendChild(btn("نسخ التفاصيل",function(){var tx="طلب "+o.orderId+"\n"+o.product+" × "+o.qty+"\nالموبايل: "+ph+"\nالمحافظة: "+o.gov+"\nالمنطقة: "+o.area;try{navigator.clipboard.writeText(tx)}catch(e){}},"mini"));
+    v.appendChild(c);
+  });
+}
+$("tp").onclick=function(){tab("p")};$("to").onclick=function(){tab("o")};
+setInterval(function(){if(!document.hidden&&oKey&&/^https:\/\//.test(ourl()))loadOrders(true)},20000);
 $("go").onclick=connect;$("sv").onclick=saveAll;
 $("rl").onclick=function(){if(!connected){say("اتصل بالموقع أولاً.",true);return}load().then(function(){say("تم التحميل من جديد.")}).catch(function(e){say(explain(e),true)})};
 $("fg").onclick=function(){try{localStorage.removeItem(LS)}catch(e){}$("t").value="";connected=false;say("انمسحت بيانات الاتصال من هذا الجهاز.")};
